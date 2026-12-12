@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Benjamin Brossier — Développeur, alternance 2027</title>
+  <meta name="description" content="Benjamin Brossier, 20 ans, étudiant en 3e année de BUT Informatique à Laval et développeur en alternance chez Hutchinson. Je cherche une alternance pour la rentrée 2027.">
+  <meta name="theme-color" content="#2b3cff">
+
+  <!-- Aperçu du lien (LinkedIn, Teams, Messenger, Slack…)
+       ⚠ Une fois le site en ligne, remplace SITE_URL par l'adresse complète
+       (ex. https://benjaminbrossier.fr/) : les réseaux sociaux exigent une URL absolue. -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Benjamin Brossier">
+  <meta property="og:title" content="Benjamin Brossier — Développeur, alternance 2027">
+  <meta property="og:description" content="Étudiant en BUT Informatique, développeur en alternance chez Hutchinson. Je cherche une alternance pour la rentrée 2027.">
+  <meta property="og:image" content="SITE_URL/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Benjamin Brossier, développeur — portfolio">
+  <meta property="og:url" content="SITE_URL/">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:locale:alternate" content="en_GB">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Onest:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=9">
+  <!-- Langue : appliquée avant l'affichage pour éviter un flash de texte français -->
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="i18n.js?v=7"></script>
+</head>
+<body class="is-loading">
+
+  <!-- Préchargement court : le texte apparaît vite, l'avatar arrive quand il est prêt -->
+  <div class="loader" aria-hidden="true">
+    <div class="loader__panel loader__panel--top"></div>
+    <div class="loader__panel loader__panel--bottom"></div>
+    <div class="loader__inner">
+      <span class="loader__count">0</span>
+      <span class="loader__label" data-i18n="loader">Chargement</span>
+    </div>
+  </div>
+
+  <div class="cursor" aria-hidden="true"><span class="cursor__label"></span></div>
+  <canvas id="scene" aria-hidden="true"></canvas>
+
+  <header class="bar">
+    <a class="bar__mark" href="#top" data-magnetic>BB<span>.</span></a>
+    <nav data-i18n-attr="aria-label:nav.label" aria-label="Navigation principale">
+      <a href="#about" data-scramble data-i18n="nav.about">À propos</a>
+      <a href="#parcours" data-scramble data-i18n="nav.path">Parcours</a>
+      <a href="#competences" data-scramble data-i18n="nav.skills">Compétences</a>
+      <a href="#projets" data-scramble data-i18n="nav.projects">Projets</a>
+      <a class="bar__lang" data-lang-switch href="?lang=en" hreflang="en" lang="en" aria-label="Read in English">EN</a>
+      <a href="#contact" class="bar__cta" data-magnetic data-i18n="nav.contact">Me contacter</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero" data-cursor="Clique pour saluer" data-i18n-attr="data-cursor:cursor.wave">
+      <h1 class="hero__name" aria-label="Benjamin Brossier">
+        <span class="hero__first">Benjamin</span>
+        <span class="hero__last">Brossier</span>
+      </h1>
+
+      <div class="hero__meta">
+        <p class="hero__role" data-i18n="hero.role">Étudiant en 3<sup>e</sup> année de BUT Informatique à Laval, développeur en alternance chez Hutchinson.</p>
+        <p class="hero__status"><span class="dot"></span><span data-i18n="hero.status">Je cherche une alternance pour la rentrée 2027</span></p>
+        <a class="cv-btn" href="cv/benjamin-brossier-cv.pdf" data-cv download data-magnetic>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span data-i18n="cv">Télécharger mon CV</span>
+        </a>
+      </div>
+
+      <div class="hero__scroll">
+        <span data-i18n="hero.scroll">Défiler</span>
+        <span class="hero__scroll-line"><span></span></span>
+      </div>
+    </section>
+
+    <!-- À PROPOS -->
+    <section id="about" class="about">
+      <div class="about__text">
+        <h2 class="kicker" data-i18n="nav.about">À propos</h2>
+        <p class="about__big" data-words data-i18n="about.text">Je m’appelle Benjamin, j’ai 20 ans. J’ai grandi à Saint-Malo et je suis en 3<sup>e</sup> année de BUT Informatique à l’IUT de Laval. En alternance chez Hutchinson depuis 2025, j’apprends le métier de développeur en entreprise. À côté, je construis des applications, des sites web et parfois des objets connectés.</p>
+        <div class="about__facts">
+          <div><span class="fact__k" data-i18n="fact.age">Âge</span><span class="fact__v" data-i18n="fact.ageV">20 ans</span></div>
+          <div><span class="fact__k" data-i18n="fact.based">Basé à</span><span class="fact__v">Saint-Malo &amp; Laval</span></div>
+          <div><span class="fact__k" data-i18n="fact.edu">Formation</span><span class="fact__v" data-i18n="fact.eduV">BUT Info, 3<sup>e</sup> année</span></div>
+          <div><span class="fact__k" data-i18n="fact.company">Entreprise</span><span class="fact__v">Hutchinson</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RECHERCHE -->
+    <section id="recherche" class="search">
+      <div class="search__card">
+        <h2 class="search__title" data-i18n="search.title">Je cherche une alternance pour poursuivre mes études après mon BUT.</h2>
+        <dl class="search__list">
+          <div>
+            <dt data-i18n="search.whenK">Quand</dt>
+            <dd data-i18n="search.when">Rentrée 2027, à la fin de mon BUT Informatique</dd>
+          </div>
+          <div>
+            <dt data-i18n="search.whatK">Quoi</dt>
+            <dd data-i18n="search.what">Une alternance en développement logiciel, pour un master ou une école d’ingénieur</dd>
+          </div>
+          <div>
+            <dt data-i18n="search.bringK">Ce que j’apporte</dt>
+            <dd data-i18n="search.bring">Deux ans d’alternance chez Hutchinson : je connais déjà le rythme école / entreprise et le travail en équipe</dd>
+          </div>
+        </dl>
+        <div class="search__actions">
+          <a class="search__cta" href="#contact" data-magnetic data-i18n="search.cta">Me proposer une alternance</a>
+          <a class="search__cv" href="cv/benjamin-brossier-cv.pdf" data-cv download data-i18n="cv">Télécharger mon CV</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- PARCOURS -->
+    <section id="parcours" class="parcours">
+      <div class="parcours__aside">
+        <h2 class="title" data-reveal data-i18n="nav.path">Parcours</h2>
+        <div class="parcours__year" aria-hidden="true">2025</div>
+        <div class="parcours__progress" aria-hidden="true">
+          <svg viewBox="0 0 4 100" preserveAspectRatio="none"><line x1="2" y1="0" x2="2" y2="100"/></svg>
+        </div>
+      </div>
+
+      <ol class="steps">
+        <li class="step" data-year="2025">
+          <span class="step__tag" data-i18n="tag.workstudy">Alternance</span>
+          <h3 data-i18n="s1.title">Développeur — Hutchinson</h3>
+          <p data-i18n="s1.text">2025 – 2027. Développement informatique en alternance pendant mes 2<sup>e</sup> et 3<sup>e</sup> années de BUT, sur un rythme école / entreprise.</p>
+        </li>
+        <li class="step" data-year="2024">
+          <span class="step__tag" data-i18n="tag.edu">Formation</span>
+          <h3 data-i18n="s2.title">BUT Informatique — IUT de Laval</h3>
+          <p data-i18n="s2.text">2024 – 2027, actuellement en 3<sup>e</sup> année. Parcours « Réalisation d’applications : conception, développement, validation ».</p>
+        </li>
+        <li class="step" data-year="2025">
+          <span class="step__tag" data-i18n="tag.summer">Job d’été</span>
+          <h3 data-i18n="s3.title">Accueil plaisance — port des Sablons, Saint-Malo</h3>
+          <ul data-i18n="s3.list">
+            <li>Accueil des bateaux à la VHF et sur l’eau</li>
+            <li>Assistance à l’amarrage et pointage des bateaux présents</li>
+          </ul>
+        </li>
+        <li class="step" data-year="2023">
+          <span class="step__tag" data-i18n="tag.intern">Stage</span>
+          <h3 data-i18n="s4.title">Ministère des Armées — Nantes</h3>
+          <ul data-i18n="s4.list">
+            <li>Environnement informatique sécurisé, découverte d’un datacenter</li>
+            <li>Initiation aux infrastructures réseau et aux protocoles de sécurité</li>
+            <li>Pratique de plusieurs langages sur des exercices concrets</li>
+          </ul>
+        </li>
+        <li class="step" data-year="2023">
+          <span class="step__tag" data-i18n="tag.summer">Job d’été</span>
+          <h3 data-i18n="s5.title">Employé polyvalent — Camping Cap Fun, Saint-Lunaire</h3>
+          <ul data-i18n="s5.list">
+            <li>Épicerie : accueil, encaissement, mise en rayon</li>
+            <li>Service en salle au restaurant</li>
+          </ul>
+        </li>
+        <li class="step" data-year="2021">
+          <span class="step__tag" data-i18n="tag.edu">Formation</span>
+          <h3 data-i18n="s6.title">Bac STI2D — Lycée Les Rimains, Saint-Malo</h3>
+          <p data-i18n="s6.text">2021 – 2024, mention assez bien.</p>
+        </li>
+        <li class="step" data-year="2020">
+          <span class="step__tag" data-i18n="tag.intern">Stage</span>
+          <h3 data-i18n="s7.title">Service informatique — Mairie de Saint-Malo</h3>
+          <ul data-i18n="s7.list">
+            <li>Mise à jour et publication du blog officiel</li>
+            <li>Installation et maintenance de postes et périphériques</li>
+            <li>Gestion de parc et assistance aux utilisateurs</li>
+          </ul>
+        </li>
+        <li class="step" data-year="2020">
+          <span class="step__tag" data-i18n="tag.intern">Stage</span>
+          <h3 data-i18n="s8.title">Déclic Graphic — studio de web design</h3>
+          <ul data-i18n="s8.list">
+            <li>Conception d’une charte graphique</li>
+            <li>Maquette d’une page web sous Photoshop</li>
+            <li>Premiers pas en intégration web</li>
+          </ul>
+        </li>
+      </ol>
+    </section>
+
+    <!-- COMPÉTENCES -->
+    <section id="competences" class="skills">
+      <div class="skills__head">
+        <h2 class="title" data-reveal data-i18n="nav.skills">Compétences</h2>
+        <p data-i18n="skills.intro">Les langages et outils que j’utilise en cours, en entreprise et sur mes projets.</p>
+      </div>
+
+      <div class="pit" data-cursor="Attrape-les" data-i18n-attr="data-cursor:pit.cursor">
+        <p class="pit__hint"><span class="pit__hint--fine" data-i18n="pit.fine">Attrape mes outils et lance-les.</span><span class="pit__hint--touch" data-i18n="pit.touch">Touche un outil pour le faire sauter.</span></p>
+        <ul class="pit__items" aria-label="Langages et outils" data-i18n-attr="aria-label:pit.label"></ul>
+      </div>
+      <div class="skills__grid">
+        <article class="skill skill--wide" data-tiltcard>
+          <h3 data-i18n="skills.langs">Langages</h3>
+          <ul class="logos">
+            <li class="logo"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/python/python-original.svg" alt="" width="44" height="44" loading="lazy"><span>Python</span></li>
+            <li class="logo"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/java/java-original.svg" alt="" width="44" height="44" loading="lazy"><span>Java</span></li>
+            <li class="logo"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/csharp/csharp-original.svg" alt="" width="44" height="44" loading="lazy"><span>C#</span></li>
+            <li class="logo"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/c/c-original.svg" alt="" width="44" height="44" loading="lazy"><span>C</span></li>
+            <li class="logo"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/javascript/javascript-original.svg" alt="" width="44" height="44" loading="lazy"><span>JavaScript</span></li>
+            <li class="logo"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/html5/html5-original.svg" alt="" width="44" height="44" loading="lazy"><span>HTML</span></li>
+            <li class="logo"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/css3/css3-original.svg" alt="" width="44" height="44" loading="lazy"><span>CSS</span></li>
+          </ul>
+          <p data-i18n="skills.langsText">Python pour automatiser et traiter des données, JavaScript pour rendre les interfaces vivantes, Java et C# pour la programmation objet.</p>
+        </article>
+        <article class="skill skill--wide" data-tiltcard>
+          <h3 data-i18n="skills.tools">Outils</h3>
+          <ul class="logos">
+            <li class="logo"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/vscode/vscode-original.svg" alt="" width="44" height="44" loading="lazy"><span>VS Code</span></li>
+            <li class="logo"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/intellij/intellij-original.svg" alt="" width="44" height="44" loading="lazy"><span>IntelliJ IDEA</span></li>
+            <li class="logo"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/eclipse/eclipse-original.svg" alt="" width="44" height="44" loading="lazy"><span>Eclipse</span></li>
+            <li class="logo"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/git/git-original.svg" alt="" width="44" height="44" loading="lazy"><span>Git</span></li>
+            <li class="logo"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/docker/docker-original.svg" alt="" width="44" height="44" loading="lazy"><span>Docker</span></li>
+            <li class="logo"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/mysql/mysql-original.svg" alt="" width="44" height="44" loading="lazy"><span>MySQL / SQL</span></li>
+            <li class="logo"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/tauri/tauri-original.svg" alt="" width="44" height="44" loading="lazy"><span>Tauri</span></li>
+          </ul>
+          <p data-i18n="skills.toolsText">Versionner avec Git, conteneuriser avec Docker, modéliser et interroger des bases MySQL, créer des applis de bureau avec Tauri.</p>
+        </article>
+        <article class="skill skill--ai" data-tiltcard>
+          <div class="ai__head">
+            <h3 data-i18n="skills.ai">IA &amp; vibe coding</h3>
+            <ul class="chips chips--dark" data-i18n="skills.aiChips">
+              <li>Claude Code</li><li>Codex</li><li>Agents IA</li><li>Prompting</li><li>Revue de code</li>
+            </ul>
+          </div>
+          <ol class="ai__flow" data-i18n="skills.aiFlow">
+            <li><b>Cadrer</b><span>Je découpe le besoin en petites tâches claires.</span></li>
+            <li><b>Générer</b><span>L’agent IA écrit le code, je le guide.</span></li>
+            <li><b>Relire</b><span>Je lis chaque modification et je corrige.</span></li>
+            <li><b>Tester</b><span>Je vérifie sur l’appareil avant de livrer.</span></li>
+          </ol>
+          <p data-i18n="skills.aiText">Je développe avec des agents IA au quotidien, sans perdre la main sur l’architecture et la qualité du code. C’est ce qui me permet de sortir des applis complètes vite : trois sont sur l’App Store en 2026.</p>
+        </article>
+        <article class="skill" data-tiltcard>
+          <h3 data-i18n="skills.pm">Gestion de projet</h3>
+          <ul class="chips" data-i18n="skills.pmChips">
+            <li>Gantt</li><li>PERT</li><li>Cahier des charges</li><li>Analyse des besoins</li>
+          </ul>
+          <p data-i18n="skills.pmText">Planifier un projet, ordonnancer les tâches et rédiger la documentation qui va avec.</p>
+        </article>
+        <article class="skill" data-tiltcard>
+          <h3 data-i18n="skills.spoken">Langues</h3>
+          <div class="meter"><span class="meter__name" data-i18n="skills.en">Anglais</span><span class="meter__lvl">B2</span><span class="meter__bar"><span style="--v:.7"></span></span></div>
+          <div class="meter"><span class="meter__name" data-i18n="skills.es">Espagnol</span><span class="meter__lvl">A2</span><span class="meter__bar"><span style="--v:.35"></span></span></div>
+          <p data-i18n="skills.spokenText">Anglais autonome à l’écrit comme à l’oral, notions d’espagnol.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- PROJETS : chaque carte ouvre une fiche détaillée (contenu dans projects.js) -->
+    <section id="projets" class="projects">
+      <div class="projects__pin">
+        <div class="projects__head">
+          <h2 class="title" data-reveal data-i18n="nav.projects">Projets</h2>
+          <p class="projects__hint" data-i18n="projects.hint">Clique sur un projet pour ouvrir sa fiche.</p>
+          <div class="projects__count" aria-hidden="true"><span class="projects__now">1</span>/<span class="projects__total">6</span></div>
+          <div class="projects__spot" aria-hidden="true"></div>
+        </div>
+        <!-- cartes créées par projects.js -->
+        <div class="grid"></div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="contact">
+      <h2 class="contact__title">
+        <span class="contact__line" data-i18n="contact.l1">Un projet,</span>
+        <span class="contact__line" data-i18n="contact.l2">une alternance&nbsp;?</span>
+        <span class="contact__line contact__line--accent" data-i18n="contact.l3">Écris-moi.</span>
+      </h2>
+
+      <div class="contact__grid">
+        <ul class="contact__links">
+          <li><span>Email</span><a href="mailto:bbrossier.alternance@gmail.com" data-scramble>bbrossier.alternance@gmail.com</a></li>
+          <li><span data-i18n="contact.phone">Téléphone</span><a href="tel:+33768571733" data-scramble>07 68 57 17 33</a></li>
+          <li><span>GitHub</span><a href="https://www.github.com/ImValox" target="_blank" rel="noopener noreferrer" data-scramble>ImValox</a></li>
+          <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/benjamin-brossier-b8501b313" target="_blank" rel="noopener noreferrer" data-scramble>Benjamin Brossier</a></li>
+          <li data-cv-row><span>CV</span><a href="cv/benjamin-brossier-cv.pdf" data-cv download data-i18n="cv.pdf">Télécharger le PDF</a></li>
+        </ul>
+
+        <form id="contact-form" class="form" action="https://formspree.io/f/mvgzwevl" method="POST" novalidate>
+          <label class="field">
+            <span data-i18n="form.name">Nom</span>
+            <input type="text" name="name" required autocomplete="name">
+          </label>
+          <label class="field">
+            <span>Email</span>
+            <input type="email" name="email" required autocomplete="email">
+          </label>
+          <label class="field">
+            <span>Message</span>
+            <textarea name="message" rows="5" required></textarea>
+          </label>
+          <div class="form__foot">
+            <button type="submit" class="send" data-magnetic><span class="send__label" data-i18n="form.send">Envoyer le message</span></button>
+            <p class="form__status" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>© 2026 Benjamin Brossier</span>
+    <a href="#top" data-scramble data-i18n="foot.top">Retour en haut</a>
+  </footer>
+
+  <!-- Fiche projet détaillée (remplie par main.js à partir de projects.js) -->
+  <dialog class="case" aria-labelledby="case-title">
+    <div class="case__media" data-flip-id="">
+      <img alt="">
+      <span class="project__glyph"></span>
+    </div>
+    <div class="case__body" data-lenis-prevent>
+      <p class="case__kind"></p>
+      <h2 class="case__title" id="case-title"></h2>
+      <div class="case__sections"></div>
+      <ul class="case__stack" aria-label="Stack"></ul>
+      <div class="case__links"></div>
+    </div>
+    <button class="case__close" type="button" data-i18n-attr="aria-label:case.close" aria-label="Fermer la fiche">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+    </button>
+  </dialog>
+
+  <!-- Traduit la page (si anglais) avant que les animations découpent les textes -->
+  <script>I18N.apply();</script>
+
+  <!-- GSAP 3.13 : tous les plugins sont gratuits -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrambleTextPlugin.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/Flip.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/DrawSVGPlugin.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/CustomEase.min.js"></script>
+  <!-- Lenis : défilement fluide -->
+  <script src="https://unpkg.com/lenis@1.3.4/dist/lenis.min.js"></script>
+  <!-- Matter.js : physique 2D de la boîte à outils -->
+  <script src="https://cdn.jsdelivr.net/npm/matter-js@0.20.0/build/matter.min.js"></script>
+  <script src="projects.js?v=7"></script>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+  <script type="module" src="main.js?v=7"></script>
+  <!-- Filet de sécurité : si un script externe ne charge pas, le site reste accessible -->
+  <script>
+    // quoi qu'il arrive, le contenu animé finit par s'afficher
+    setTimeout(function () { document.documentElement.classList.add('anim-ready'); }, 5000);
+    setTimeout(function () {
+      if (!document.body.classList.contains('is-loading')) return;
+      document.body.classList.remove('is-loading');
+      var l = document.querySelector('.loader'); if (l) l.remove();
+      document.documentElement.classList.add('anim-ready');
+    }, 6000);
+  </script>
+</body>
+</html>

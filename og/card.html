@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<!-- Générateur de l'image d'aperçu (og-image.png). Ouvrir og/card.html?lang=en pour la version anglaise. -->
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Onest:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  body{margin:0;background:#888}
+  canvas{display:block;width:1200px;height:630px}
+</style></head><body>
+<canvas id="c" width="1200" height="630"></canvas>
+<script>
+const EN = new URLSearchParams(location.search).get('lang') === 'en';
+const T = EN
+  ? { role: 'Developer, CS student (BUT, year 3)', l1: 'Looking for a work-study', l2: 'position from September 2027', site: 'Work-study at Hutchinson since 2025' }
+  : { role: 'Développeur, BUT Informatique 3ᵉ année', l1: 'Je cherche une alternance', l2: 'à partir de septembre 2027', site: 'En alternance chez Hutchinson depuis 2025' };
+const c = document.getElementById('c'), x = c.getContext('2d');
+const img = new Image(); img.src = '../avatar/portrait.png';
+Promise.all([document.fonts.load('800 96px Unbounded'), document.fonts.load('600 20px Unbounded'), document.fonts.load('500 30px Onest'), document.fonts.load('700 30px Onest'), img.decode()]).then(draw);
+function draw(){
+  x.fillStyle = '#edeff2'; x.fillRect(0,0,1200,630);
+  // disque cobalt derrière l'avatar
+  x.fillStyle = '#2b3cff'; x.beginPath(); x.arc(975, 410, 285, 0, Math.PI*2); x.fill();
+  x.strokeStyle = '#14161b'; x.lineWidth = 2; x.beginPath(); x.arc(975, 410, 322, Math.PI*1.12, Math.PI*1.62); x.stroke();
+  // avatar (tronqué en bas par le cadre)
+  const h = 700, w = img.width * h / img.height;
+  x.drawImage(img, 985 - w/2, 40, w, h);
+  // texte
+  x.fillStyle = '#14161b'; x.textBaseline = 'alphabetic';
+  x.font = '800 90px Unbounded'; x.fillText('Benjamin', 70, 225); x.fillText('Brossier', 70, 325);
+  x.font = '500 30px Onest'; x.fillStyle = '#3b3f4a'; x.fillText(T.role, 76, 398);
+  // pastille "recherche"
+  x.fillStyle = '#14161b'; roundRect(72, 446, 560, 112, 28); x.fill();
+  x.fillStyle = '#2b3cff'; x.beginPath(); x.arc(110, 502, 10, 0, Math.PI*2); x.fill();
+  x.fillStyle = '#ffffff'; x.font = '700 29px Onest'; x.fillText(T.l1, 140, 494); x.font = '500 27px Onest'; x.fillText(T.l2, 140, 530);
+  x.fillStyle = '#2b3cff'; x.font = '600 20px Unbounded'; x.fillText('B.', 76, 92);
+  x.fillStyle = '#5a5f6b'; x.font = '500 20px Onest'; x.fillText(T.site, 116, 91);
+  document.title = 'ready';
+}
+function roundRect(a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath();}
+</script></body></html>
