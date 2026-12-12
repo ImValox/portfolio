@@ -13,6 +13,8 @@ python3 -m http.server 5178
 
 puis ouvrir http://localhost:5178
 
+En ligne : https://me.valox.dev (GitHub Pages, branche `main`)
+
 ## Où modifier quoi
 
 - `projects.js` : les projets (cartes et fiches détaillées)
