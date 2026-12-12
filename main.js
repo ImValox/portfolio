@@ -10,15 +10,16 @@
    (ou "agree"), elles seront jouées automatiquement.
    ================================================================== */
 const DRACO_DECODER_PATH = 'https://www.gstatic.com/draco/versioned/decoders/1.5.7/';
-const MODEL_URL = 'models/benjamin.glb'; // avatar généré par avatar/make_avatar.py (démo : https://threejs.org/examples/models/gltf/Xbot.glb)
+const MODEL_URL = 'models/benjamin-avaturn.glb'; // Avaturn + coucou Mixamo transféré (ancien avatar stylisé : models/benjamin.glb)
 const MODEL_HEIGHT = 2;          // hauteur normalisée du modèle dans la scène
 const TINT_DEMO_MODEL = MODEL_URL.includes('Xbot'); // habille le mannequin de démo aux couleurs du site
 
 // Noms des os (le chargeur retire les points : « UpperArm.L » devient « UpperArmL »)
+// (Mixamo : « mixamorig:LeftArm » devient « mixamorigLeftArm »)
 const BONE_NAMES = {
-  chest: /chest$/i,
-  upL: /upperarm\.?l$/i, foL: /forearm\.?l$/i, haL: /hand\.?l$/i,
-  upR: /upperarm\.?r$/i, foR: /forearm\.?r$/i, haR: /hand\.?r$/i,
+  chest: /(chest|spine2)$/i,
+  upL: /(upperarm\.?l|leftarm)$/i, foL: /(forearm\.?l|leftforearm)$/i, haL: /(hand\.?l|lefthand)$/i,
+  upR: /(upperarm\.?r|rightarm)$/i, foR: /(forearm\.?r|rightforearm)$/i, haR: /(hand\.?r|righthand)$/i,
 };
 // Geste « je te présente ça » (degrés, repère du modèle) — réglable ici
 const GESTURE = {
@@ -139,9 +140,37 @@ async function initScene() {
   stage.rim = rim;
   stage.camera = camera;
 
-  let mixer = null, head = null, neck = null, waveAction = null, model = null;
+  let mixer = null, head = null, neck = null, model = null;
+  // Animations Mixamo : un état de fond en boucle (idle, talk) et des gestes ponctuels par-dessus
+  const acts = {};
+  let current = null, oneShot = null, baseName = 'idle', hasClips = false;
+  function crossTo(name, dur = 0.5) {
+    const a = acts[name];
+    if (!a) return false;
+    if (a === current) { if (a === oneShot) a.reset().play(); return true; }
+    a.reset().setEffectiveTimeScale(1).setEffectiveWeight(1);
+    if (current && dur > 0) a.crossFadeFrom(current, dur, false); else if (current) current.stop();
+    a.play();
+    current = a;
+    return true;
+  }
+  // état de fond : idle (repos) ou talk (il parle avec les mains)
+  stage.setBase = (name) => {
+    baseName = acts[name] ? name : 'idle';
+    if (!oneShot) crossTo(baseName, 0.6);
+  };
+  // geste ponctuel, puis retour à l'état de fond
+  stage.playOnce = (name, reps = 1, fade = 0.35) => {
+    const a = acts[name];
+    if (!a) return false;
+    a.setLoop(reps > 1 ? THREE.LoopRepeat : THREE.LoopOnce, reps);
+    a.clampWhenFinished = true;
+    oneShot = a;
+    crossTo(name, fade);
+    return true;
+  };
   const bones = {};
-  const restPose = []; // pose de repos de chaque os, rétablie à chaque image
+  const restPose = []; // dernière pose animée de chaque os, rétablie à chaque image
   const look = { x: 0, y: 0 };
 
   let loaded = 0;
@@ -183,22 +212,23 @@ async function initScene() {
       // Animations
       if (gltf.animations.length) {
         mixer = new THREE.AnimationMixer(model);
-        const byName = (n) => gltf.animations.find((c) => c.name.toLowerCase() === n);
-        const idle = byName('idle') || gltf.animations[0];
-        mixer.clipAction(idle).play();
-        const agree = byName('agree') || byName('wave');
-        if (agree) {
-          // Copie profonde, rotations seules : Blender partage les données des pistes
-          // identiques entre animations, et makeClipAdditive les modifie sur place
-          // (sinon l'échelle des os de « idle » passe à 0 et le modèle disparaît).
-          const additive = new THREE.AnimationClip(`${agree.name}-additive`, agree.duration,
-            agree.tracks
-              .filter((t) => t.name.endsWith('.quaternion'))
-              .map((t) => new t.constructor(t.name, t.times.slice(), t.values.slice(), t.getInterpolation())));
-          THREE.AnimationUtils.makeClipAdditive(additive);
-          waveAction = mixer.clipAction(additive);
-          waveAction.setLoop(THREE.LoopOnce, 1);
+        const byName = (n) => gltf.animations.find((c) => c.name.toLowerCase() === n.toLowerCase());
+        for (const c of gltf.animations) acts[c.name] = mixer.clipAction(c);
+        hasClips = !!(acts.talk || acts.point);
+        // Modèle avec un seul clip : pose de repos = sa 1re image (2 clés : une seule ne « tient » pas)
+        if (!acts.idle) {
+          const src = byName('agree') || byName('wave') || gltf.animations[0];
+          acts.idle = mixer.clipAction(new THREE.AnimationClip('idle', 1, src.tracks.map((t) => {
+            const n = t.getValueSize(); const v = t.values.slice(0, n);
+            return new t.constructor(t.name, [0, 1], [...v, ...v], t.getInterpolation());
+          })));
         }
+        mixer.addEventListener('finished', (e) => {
+          if (e.action !== oneShot) return;
+          oneShot = null;
+          crossTo(baseName, 0.6);
+        });
+        crossTo('idle', 0);
       }
       loaded = 1;
       resolve(true);
@@ -219,9 +249,10 @@ async function initScene() {
     });
   });
 
-  // Salut : hoche la tête (animation) ou fait une pirouette
+  // Salut : vrai coucou (clip « wave ») ou, à défaut, hochement de tête + pirouette
   stage.wave = () => {
-    if (waveAction) { waveAction.reset().setEffectiveWeight(1).play(); }
+    if (acts.wave && stage.playOnce('wave', 3, 0.25)) return;
+    if (acts.agree) stage.playOnce('agree');
     gsap.timeline()
       .to(introGroup.position, { y: 0.18, duration: 0.25, ease: 'power2.out' })
       .to(introGroup.position, { y: 0, duration: 0.6, ease: 'bounce.out' })
@@ -234,7 +265,8 @@ async function initScene() {
   stage.intro = () => gsap.timeline()
     .to(introGroup.position, { y: 0, duration: 1.5, ease: 'bounce.out' })
     .to(introGroup.rotation, { y: 0, duration: 2, ease: 'expo.out' }, 0)
-    .fromTo(camera.position, { z: CAM.z + 2.5 }, { z: CAM.z, duration: 2.2, ease: 'expo.out' }, 0);
+    .fromTo(camera.position, { z: CAM.z + 2.5 }, { z: CAM.z, duration: 2.2, ease: 'expo.out' }, 0)
+    .add(() => stage.playOnce?.('hello', 1, 0.4), 0.9);
 
   /* Gestes : rotations exprimées dans le repère du modèle (x = droite de l'écran,
      y = haut, z = vers la caméra), ajoutées par-dessus l'animation « idle ».
@@ -291,10 +323,17 @@ async function initScene() {
     canvas.style.opacity = o;
     canvas.style.visibility = o < 0.01 ? 'hidden' : 'visible';
     if (o < 0.01) return;
-    // Les os sans piste d'animation (avant-bras, mains, cou) gardent sinon les gestes de l'image précédente
+    // On repart de la dernière pose animée : les gestes calculés ne s'accumulent pas d'une image à l'autre.
+    // (three.js ne réécrit un os que si sa valeur animée change : une pose fixe n'est écrite qu'une fois)
     for (const [b, q] of restPose) b.quaternion.copy(q);
     if (mixer) mixer.update(reduced ? 0 : dt);
-    if (model && (gesture.right > 0.001 || gesture.left > 0.001)) {
+    for (const [b, q] of restPose) q.copy(b.quaternion);
+    // respiration légère : le buste monte et descend, l'avatar n'a pas l'air figé
+    if (model && bones.chest && !reduced && !hasClips) {
+      model.updateMatrixWorld(true);
+      rotateInModel(bones.chest, [Math.sin(clock.elapsedTime * 1.3) * 1.4, Math.sin(clock.elapsedTime * 0.6) * 1.2, 0], 1);
+    }
+    if (model && !hasClips && (gesture.right > 0.001 || gesture.left > 0.001)) {
       model.updateMatrixWorld(true);
       const t = clock.elapsedTime;
       applyGesture('right', gesture.right, t);
@@ -353,7 +392,7 @@ async function boot() {
   if (lenis) lenis.start();
 
   if (reduced) {
-    $('.loader').remove();
+    $('.loader')?.remove();
     modelReady.then(() => stage.intro?.().progress(1));
     return;
   }
@@ -362,7 +401,7 @@ async function boot() {
   tl.to('.loader__inner', { yPercent: 60, opacity: 0, duration: 0.45, ease: 'power3.in' })
     .to('.loader__panel--top', { yPercent: -100, duration: 0.9, ease: 'curtain' }, '-=0.1')
     .to('.loader__panel--bottom', { yPercent: 100, duration: 0.9, ease: 'curtain' }, '<')
-    .add(() => $('.loader').remove())
+    .add(() => $('.loader')?.remove())
     .from(heroSplit.chars, { yPercent: 110, rotate: 12, duration: 1.2, stagger: { each: 0.035, from: 'start' } }, '-=0.65')
     .add(() => modelReady.then(() => stage.intro?.()), '<0.1')
     .from('.bar__mark, .bar nav', { y: -40, opacity: 0, duration: 0.9, stagger: 0.1 }, '<0.3')
@@ -388,10 +427,15 @@ sceneReady.then(() => {
       .to(g.rotation, { y: -0.55, ease: 'none' }, 0);
     ScrollTrigger.create({
       trigger: '.about', start: 'top 45%', end: 'bottom 20%',
-      onToggle: ({ isActive }) => gsap.to(stage.gesture, {
-        left: isActive ? 1 : 0, duration: isActive ? 1.1 : 0.6,
-        ease: isActive ? 'back.out(1.7)' : 'power2.inOut', overwrite: 'auto',
-      }),
+      onToggle: ({ isActive }) => {
+        // vrais clips : il montre le texte puis parle avec les mains ; sinon geste calculé
+        stage.setBase?.(isActive ? 'talk' : 'idle');
+        if (isActive) stage.playOnce?.('point');
+        gsap.to(stage.gesture, {
+          left: isActive ? 1 : 0, duration: isActive ? 1.1 : 0.6,
+          ease: isActive ? 'back.out(1.7)' : 'power2.inOut', overwrite: 'auto',
+        });
+      },
     });
     gsap.to(vis, { hero: 0, ease: 'none', scrollTrigger: { trigger: '.search', start: 'top 95%', end: 'top 50%', scrub: true } });
   });
@@ -443,19 +487,24 @@ mm.add('(min-width: 901px)', () => {
     await sceneReady; await stage.ready;
     if (!stage.guideGroup || guideOn) return;
     guideOn = true;
-    gsap.killTweensOf([vis, stage.gesture, stage.introGroup.position]);
+    // seulement « guide » : vis.hero est piloté par le défilement, il ne faut pas couper ce tween-là
+    gsap.killTweensOf(vis, 'guide');
+    gsap.killTweensOf([stage.gesture, stage.introGroup.position]);
     document.body.classList.add('guide-front');
     gsap.set(stage.gesture, { guide: 1, left: 0 });
     gsap.timeline()
       .to(vis, { guide: 1, duration: 0.35 }, 0)
       .fromTo(stage.introGroup.position, { y: 2.6 }, { y: 0, duration: reduced ? 0 : 1.1, ease: 'bounce.out' }, 0)
       .to(stage.gesture, { right: 1, duration: 1.1, ease: 'back.out(1.7)' }, 0.55)
+      .add(() => { stage.setBase?.('talk'); stage.playOnce?.('pointR'); }, 0.5)
       .to(stage.rim, { intensity: 11, duration: 0.8 }, 0);
   };
   const hideGuide = () => {
     if (!guideOn || !stage.guideGroup) return;
     guideOn = false;
-    gsap.killTweensOf([vis, stage.gesture]);
+    gsap.killTweensOf(vis, 'guide');
+    gsap.killTweensOf(stage.gesture);
+    stage.setBase?.('idle');
     gsap.timeline({ onComplete: () => {
       if (guideOn) return;
       document.body.classList.remove('guide-front');
