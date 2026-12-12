@@ -45,39 +45,39 @@
     'tag.edu': 'Education',
     'tag.summer': 'Summer job',
     'tag.intern': 'Internship',
-    's1.title': 'Developer — Hutchinson',
-    's1.text': '2025 – 2027. Software development as a work-study student during the 2nd and 3rd years of my BUT, alternating between school and company.',
-    's2.title': 'BUT Computer Science — IUT de Laval',
-    's2.text': '2024 – 2027, currently in year 3. Track: “Application development: design, build, validation”.',
-    's3.title': 'Marina reception — Port des Sablons, Saint-Malo',
+    's1.title': 'Developer at Hutchinson',
+    's1.text': '2025 to 2027. Work-study developer during the 2nd and 3rd years of my BUT, splitting my time between school and the company.',
+    's2.title': 'BUT Computer Science at IUT de Laval',
+    's2.text': '2024 to 2027, now in year 3. Track: “Application development: design, build, validation”.',
+    's3.title': 'Marina reception at Port des Sablons, Saint-Malo',
     's3.list': '<li>Welcoming boats over VHF radio and on the water</li><li>Mooring assistance and daily boat check-in</li>',
-    's4.title': 'French Ministry of the Armed Forces — Nantes',
+    's4.title': 'French Ministry of the Armed Forces, Nantes',
     's4.list': '<li>Secure IT environment, data center discovery</li><li>Introduction to network infrastructure and security protocols</li><li>Hands-on practice in several programming languages</li>',
-    's5.title': 'General staff — Cap Fun campsite, Saint-Lunaire',
+    's5.title': 'General staff at Cap Fun campsite, Saint-Lunaire',
     's5.list': '<li>Grocery shop: customer service, checkout, restocking</li><li>Restaurant table service</li>',
-    's6.title': 'Baccalauréat STI2D (engineering & technology) — Lycée Les Rimains, Saint-Malo',
-    's6.text': '2021 – 2024, graduated with honours (mention assez bien).',
-    's7.title': 'IT department — Saint-Malo City Hall',
+    's6.title': 'Baccalauréat STI2D (engineering & technology), Lycée Les Rimains, Saint-Malo',
+    's6.text': '2021 to 2024, graduated with honours (mention assez bien).',
+    's7.title': 'IT department, Saint-Malo City Hall',
     's7.list': '<li>Updating and publishing the official blog</li><li>Installing and maintaining computers and peripherals</li><li>IT asset management and user support</li>',
-    's8.title': 'Déclic Graphic — web design studio',
+    's8.title': 'Déclic Graphic, web design studio',
     's8.list': '<li>Designing a brand style guide</li><li>Web page mock-up in Photoshop</li><li>First steps in front-end development</li>',
 
     'skills.intro': 'The languages and tools I use at school, at work and on my own projects.',
     'skills.langs': 'Languages',
-    'skills.langsText': 'Python to automate and process data, JavaScript to bring interfaces to life, Java and C# for object-oriented programming.',
+    'skills.langsText': 'Python to automate things and process data, JavaScript for the web, Java and C# for object-oriented programming.',
     'skills.tools': 'Tools',
-    'skills.toolsText': 'Version control with Git, containers with Docker, designing and querying MySQL databases, desktop apps with Tauri.',
+    'skills.toolsText': 'Git for version control, Docker for containers, MySQL for databases and Tauri for desktop apps.',
     'skills.ai': 'AI &amp; vibe coding',
     'skills.aiChips': '<li>Claude Code</li><li>Codex</li><li>AI agents</li><li>Prompting</li><li>Code review</li>',
     'skills.aiFlow': '<li><b>Scope</b><span>I break the need into small, clear tasks.</span></li><li><b>Generate</b><span>The AI agent writes the code while I steer it.</span></li><li><b>Review</b><span>I read every change and fix what needs fixing.</span></li><li><b>Test</b><span>I check it on the device before shipping.</span></li>',
-    'skills.aiText': 'I build with AI agents every day while staying in charge of architecture and code quality. That’s how I ship complete apps fast: three are on the App Store in 2026.',
+    'skills.aiText': 'I code with AI agents every day and keep control of the architecture and code quality. That’s how I published three apps on the App Store in 2026.',
     'skills.pm': 'Project management',
     'skills.pmChips': '<li>Gantt</li><li>PERT</li><li>Specifications</li><li>Requirements analysis</li>',
     'skills.pmText': 'Planning a project, scheduling tasks and writing the documentation that goes with it.',
     'skills.spoken': 'Spoken languages',
     'skills.en': 'English',
     'skills.es': 'Spanish',
-    'skills.spokenText': 'Independent English, written and spoken. Basic Spanish.',
+    'skills.spokenText': 'Independent in English, written and spoken. Basic Spanish.',
 
     'pit.cursor': 'Grab them',
     'pit.fine': 'Grab my tools and throw them around.',
@@ -162,7 +162,7 @@
 
   function apply() {
     if (lang === 'en') {
-      document.title = 'Benjamin Brossier — Developer, work-study 2027';
+      document.title = 'Benjamin Brossier | Developer, work-study 2027';
       const desc = document.querySelector('meta[name="description"]');
       if (desc) desc.content = 'Benjamin Brossier, 20, third-year Computer Science student in Laval (France) and work-study developer at Hutchinson. Looking for a work-study position from September 2027.';
 

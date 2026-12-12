@@ -25,7 +25,7 @@
     {
       id: 'subterfuge',
       title: { fr: 'Subterfuge !', en: 'Subterfuge!' },
-      kind: { fr: 'App iOS · Jeu de soirée', en: 'iOS app · Party game' },
+      kind: { fr: 'Jeu de soirée pour iPhone', en: 'Party game for iPhone' },
       colors: ['#b04dff', '#2a0b4d'],
       visual: {
         type: 'app',
@@ -41,13 +41,13 @@
       fr: {
         context: 'Un jeu à rôles cachés pour les soirées entre amis : civils, imposteurs et fantôme, sur un seul téléphone qu’on se passe. Trois modes de jeu : Imposteur, « C’est un dix mais… » et une roue à défis.',
         role: 'J’ai conçu, développé et publié l’application sur l’App Store.',
-        challenge: 'Le téléphone passe de main en main : chaque joueur doit découvrir son mot sans que les autres le voient. Il fallait des écrans de révélation simples, des animations fluides et des retours haptiques pour que ça reste fun en pleine soirée.',
-        result: 'En ligne sur l’App Store (version 1.3), noté 5/5 par ses premiers joueurs.',
+        challenge: 'Le téléphone passe de main en main, donc chaque joueur doit découvrir son mot sans que les autres le voient. J’ai travaillé les écrans de révélation, les animations et les vibrations pour que la partie reste fluide en pleine soirée.',
+        result: 'En ligne sur l’App Store (version 1.3), noté 5/5 par les premiers joueurs.',
       },
       en: {
         context: 'A hidden-role party game: civilians, impostors and a ghost, all on a single phone passed around the room. Three modes: Impostor, “It’s a ten but…” and a dare wheel.',
         role: 'I designed, built and published the app on the App Store.',
-        challenge: 'The phone goes from hand to hand, so each player has to see their word without anyone else noticing. That meant simple reveal screens, smooth animations and haptic feedback to keep the party flowing.',
+        challenge: 'The phone goes from hand to hand, so each player has to see their word without anyone else noticing. I worked on the reveal screens, the animations and the haptics so the game keeps moving during a party.',
         result: 'Live on the App Store (version 1.3), rated 5/5 by its first players.',
       },
     },
@@ -55,7 +55,7 @@
     {
       id: 'pillcture',
       title: { fr: 'PillCture', en: 'PillCture' },
-      kind: { fr: 'App iOS · Santé', en: 'iOS app · Health' },
+      kind: { fr: 'Appli santé pour iPhone', en: 'Health app for iPhone' },
       colors: ['#f28da1', '#3f1320'],
       visual: {
         type: 'app',
@@ -69,23 +69,23 @@
       stack: ['iOS'],
       links: { appstore: 'https://apps.apple.com/fr/app/pillcture/id6763128146' },
       fr: {
-        context: 'Une application de rappel de pilule contraceptive. À l’heure choisie, l’alarme sonne et ne s’arrête pas tant que la plaquette n’a pas été prise en photo : la seule vraie preuve que la pilule a été prise.',
+        context: 'Une appli de rappel de pilule contraceptive. À l’heure choisie, l’alarme sonne et ne s’arrête que quand on prend la plaquette en photo, ce qui prouve que la pilule a bien été prise.',
         role: 'J’ai conçu, développé et publié l’application sur l’App Store.',
-        challenge: 'Valider la prise par photo : l’appli détecte la plaquette par IA avant de couper l’alarme. Elle prédit aussi les cycles pour les plaquettes de 21 et 28 jours et les pilules en continu.',
-        result: 'En ligne sur l’App Store (version 1.2), noté 5/5. Sans compte et sans publicité : toutes les données restent sur le téléphone.',
+        challenge: 'La photo doit vraiment montrer la plaquette : l’appli la détecte par IA avant de couper l’alarme. Elle prédit aussi les cycles pour les plaquettes de 21 et 28 jours et pour les pilules en continu.',
+        result: 'En ligne sur l’App Store (version 1.2), notée 5/5. Pas de compte ni de pub, et toutes les données restent sur le téléphone.',
       },
       en: {
-        context: 'A birth-control pill reminder. When the time comes, the alarm rings and won’t stop until you take a photo of your pill pack: the only real proof you took it.',
+        context: 'A birth-control pill reminder. At the chosen time, the alarm rings and only stops once you take a photo of your pill pack, which shows you actually took the pill.',
         role: 'I designed, built and published the app on the App Store.',
-        challenge: 'Checking the dose with a photo: the app uses AI to detect the pill pack before turning the alarm off. It also predicts cycles for 21-day, 28-day and continuous packs.',
-        result: 'Live on the App Store (version 1.2), rated 5/5. No account and no ads: all data stays on the phone.',
+        challenge: 'The photo has to actually show the pill pack, so the app detects it with AI before turning the alarm off. It also predicts cycles for 21-day, 28-day and continuous packs.',
+        result: 'Live on the App Store (version 1.2), rated 5/5. There’s no account and no ads, and all data stays on the phone.',
       },
     },
 
     {
       id: 'monent',
       title: { fr: 'MonENT', en: 'MonENT' },
-      kind: { fr: 'App iOS · Vie étudiante', en: 'iOS app · Student life' },
+      kind: { fr: 'Appli étudiante pour iPhone', en: 'Student app for iPhone' },
       colors: ['#7b6cff', '#221a6e'],
       visual: {
         type: 'app',
@@ -99,46 +99,46 @@
       stack: ['iOS', 'Widgets', 'Activités en direct', 'iCal', 'IMAP / SMTP'],
       links: { appstore: 'https://apps.apple.com/fr/app/monent/id6844614237' },
       fr: {
-        context: 'L’essentiel de la vie étudiante dans une seule application : emploi du temps, devoirs et messagerie de la fac, sur iPhone.',
+        context: 'Une appli iPhone qui regroupe l’emploi du temps, les devoirs et la messagerie de la fac.',
         role: 'J’ai conçu, développé et publié l’application sur l’App Store.',
-        challenge: 'Se brancher sur les outils des universités sans aucun serveur intermédiaire : import iCal (ADE, HyperPlanning, Celcat), mails en IMAP/SMTP ou Zimbra avec détection automatique des réglages, mot de passe chiffré dans le trousseau iOS.',
-        result: 'Publiée en décembre 2026. Le prochain cours s’affiche sur l’écran d’accueil (widgets) et l’écran verrouillé (Activités en direct). Aucun compte, aucun suivi.',
+        challenge: 'Tout passe directement entre le téléphone et l’université, sans serveur au milieu : import iCal (ADE, HyperPlanning, Celcat), mails en IMAP/SMTP ou Zimbra avec détection automatique des réglages, mot de passe chiffré dans le trousseau iOS.',
+        result: 'Publiée en décembre 2026. Le prochain cours s’affiche dans un widget sur l’écran d’accueil et en Activité en direct sur l’écran verrouillé. L’appli ne demande pas de compte et ne suit pas ses utilisateurs.',
       },
       en: {
-        context: 'Everything a student needs in one iPhone app: timetable, homework and university email.',
+        context: 'An iPhone app that brings together your timetable, homework and university email.',
         role: 'I designed, built and published the app on the App Store.',
-        challenge: 'Connecting to university tools with no server in between: iCal import (ADE, HyperPlanning, Celcat), email over IMAP/SMTP or Zimbra with automatic settings detection, and the password encrypted in the iOS Keychain.',
-        result: 'Released in December 2026. Your next class shows on the home screen (widgets) and the lock screen (Live Activities). No account, no tracking.',
+        challenge: 'Everything goes straight from the phone to the university, with no server in between: iCal import (ADE, HyperPlanning, Celcat), email over IMAP/SMTP or Zimbra with automatic settings detection, and the password encrypted in the iOS Keychain.',
+        result: 'Released in December 2026. Your next class shows in a home screen widget and as a Live Activity on the lock screen. The app needs no account and doesn’t track you.',
       },
     },
 
     {
       id: 'apprecio',
       title: { fr: 'Apprecio', en: 'Apprecio' },
-      kind: { fr: 'Web · SaaS + extension · Projet perso', en: 'Web · SaaS + extension · Side project' },
+      kind: { fr: 'SaaS et extension web, projet perso', en: 'SaaS and browser extension, side project' },
       colors: ['#ff7a45', '#5a1a06'],
       visual: { type: 'tree' },
       stack: ['Laravel 12', 'PHP', 'Blade', 'Alpine.js', 'Tailwind CSS', 'Rete.js', 'Stripe', 'Extension Chrome'],
       links: {},
       private: true,
       fr: {
-        context: 'Un outil pour les enseignants : on construit une fois un arbre de phrases, puis on compose en quelques clics une appréciation personnalisée pour chaque élève, sans répétition. Sur le site ou directement dans ÉcoleDirecte.',
+        context: 'Un outil pour les profs : on construit une fois un arbre de phrases, puis on compose en quelques clics une appréciation différente pour chaque élève. Ça marche sur le site ou directement dans ÉcoleDirecte.',
         role: 'Projet personnel, développé de A à Z.',
         challenge: 'Un éditeur visuel de blocs (Rete.js) pour relier les phrases entre elles, et une extension de navigateur qui insère les appréciations directement dans ÉcoleDirecte, reliée au site par une API à jetons.',
-        result: 'Comptes utilisateurs, abonnements en ligne avec Stripe (Laravel Cashier) et un espace d’administration.',
+        result: 'Le site a des comptes utilisateurs, des abonnements payés via Stripe (Laravel Cashier) et un espace d’administration.',
       },
       en: {
-        context: 'A tool for teachers: build a tree of sentences once, then compose a personal report-card comment for each student in a few clicks, without repeating yourself. On the website or right inside ÉcoleDirecte, the school platform.',
+        context: 'A tool for teachers: you build a tree of sentences once, then put together a different report-card comment for each student in a few clicks. It works on the website or right inside ÉcoleDirecte, the school platform.',
         role: 'Side project, built from scratch.',
         challenge: 'A visual block editor (Rete.js) to link sentences together, and a browser extension that writes the comments straight into ÉcoleDirecte, connected to the site through a token-based API.',
-        result: 'User accounts, online subscriptions with Stripe (Laravel Cashier) and an admin area.',
+        result: 'The site has user accounts, subscriptions paid through Stripe (Laravel Cashier) and an admin area.',
       },
     },
 
     {
       id: 'classio',
       title: { fr: 'Classio', en: 'Classio' },
-      kind: { fr: 'Web · Gestion de classe · Projet perso', en: 'Web · Classroom management · Side project' },
+      kind: { fr: 'Gestion de classe sur le web, projet perso', en: 'Classroom management web app, side project' },
       colors: ['#18c29c', '#073d31'],
       visual: { type: 'seats' },
       stack: ['Laravel 12', 'Livewire', 'Volt', 'Flux', 'Alpine.js', 'Tailwind CSS', 'Fabric.js', 'Fortify'],
@@ -147,7 +147,7 @@
       fr: {
         context: 'Une application pour les enseignants : classes, élèves, emploi du temps, plans de classe, appel et remarques pendant le cours.',
         role: 'Projet personnel, développé de A à Z.',
-        challenge: 'Un éditeur de plan de classe en glisser-déposer (Fabric.js) et une gestion multi-établissements, avec des rôles administrateur et professeur.',
+        challenge: 'Un éditeur de plan de classe en glisser-déposer (Fabric.js), et la gestion de plusieurs établissements avec des rôles administrateur et professeur.',
         result: 'Séances en direct avec appel et remarques, contenus de cours, réglages par professeur et double authentification.',
       },
       en: {
@@ -167,13 +167,13 @@
       stack: ['Tailwind CSS', 'Alpine.js'],
       links: { site: 'https://slash-mod.fr/' },
       fr: {
-        context: 'Le site d’un groupe d’informatique qui crée des mods de jeux et propose ses services : design, développement serveur, graphisme.',
+        context: 'Le site d’un groupe qui crée des mods de jeux et propose ses services en design, développement serveur et graphisme.',
         role: '',
         challenge: '',
-        result: 'En ligne sur slash-mod.fr, avec thème clair et sombre.',
+        result: 'En ligne sur slash-mod.fr, en thème clair ou sombre.',
       },
       en: {
-        context: 'The website of a computer group that makes game mods and offers services: design, server development and graphics.',
+        context: 'The website of a group that makes game mods and offers design, server development and graphics work.',
         role: '',
         challenge: '',
         result: 'Live at slash-mod.fr, with light and dark themes.',
